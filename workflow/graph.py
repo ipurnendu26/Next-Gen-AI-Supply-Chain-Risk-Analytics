@@ -21,7 +21,6 @@ class WorkflowGraph:
             try:
                 logger.info(f"▶ Running node: {node_name}")
                 node_func(state, config=config or {})
-            except Exception as e:
-                logger.error(f"❌ Node {node_name} failed: {e}")
-                # Depending on requirements, we could break or continue
-                continue
+            except Exception as exc:
+                logger.exception("Workflow node %s failed", node_name)
+                raise RuntimeError(f"Workflow failed at node: {node_name}") from exc

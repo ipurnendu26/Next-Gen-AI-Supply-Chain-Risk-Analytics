@@ -1,5 +1,24 @@
-# Environment variables
+# Secrets and local configuration
 .env
+.env.*
+!.env.example
 
-# Python virtual environment
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
 venv/
+
+# Generated state
+chroma_db/
+output/*.json
+output/*.html
+logs/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

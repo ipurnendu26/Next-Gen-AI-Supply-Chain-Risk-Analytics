@@ -177,7 +177,7 @@ class NewsCollector(BaseCollector):
 
 
 class SupplierCollector(BaseCollector):
-    """Collect supplier data (mock implementation)"""
+    """Return deterministic simulated supplier data for the portfolio demo."""
 
     def fetch_supplier_status(self, supplier_ids: List[str]) -> Dict[str, Any]:
         supplier_data = {}
@@ -188,12 +188,14 @@ class SupplierCollector(BaseCollector):
                 "quality_score": 0.92,
                 "delivery_performance": 0.88,
                 "financial_health": 0.75,
-                "last_updated": datetime.now().isoformat()
+                "last_updated": datetime.now().isoformat(),
+                "data_mode": "simulated"
             }
         return supplier_data
 
     def fetch_logistics_data(self) -> Dict[str, Any]:
         return {
+            "data_mode": "simulated",
             "shipping_delays": {
                 "average_delay_days": 2.5,
                 "routes_affected": ["Asia-Europe", "US-Asia"],
@@ -214,10 +216,11 @@ class SupplierCollector(BaseCollector):
 
 
 class FinanceCollector(BaseCollector):
-    """Collect financial market data"""
+    """Return deterministic simulated financial indicators for the demo."""
 
     def fetch_market_indicators(self) -> Dict[str, Any]:
         return {
+            "data_mode": "simulated",
             "commodity_prices": {
                 "oil": {"price": 85.50, "change_pct": 2.3},
                 "copper": {"price": 4.25, "change_pct": -1.2},

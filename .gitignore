@@ -1,5 +1,27 @@
-# Environment variables
+# Secrets and local configuration
 .env
+.env.*
+!.env.example
 
-# Python virtual environment
+# Python environments and caches
+.venv/
 venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated data, models, and reports
+output/
+models/*.joblib
+models/*.pkl
+models/*.pt
+models/*.pth
+*.log
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

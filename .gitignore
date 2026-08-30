@@ -13,7 +13,10 @@ __pycache__/
 .ruff_cache/
 
 # Generated data, models, and reports
-output/
+output/*.json
+output/*.jsonl
+output/*.csv
+output/*.html
 models/*.joblib
 models/*.pkl
 models/*.pt
